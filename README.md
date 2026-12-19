@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/assets/sookie.svg" width="96" alt="">
+<img src=".github/assets/sookie.webp" width="112" alt="Sookie logo">
 
 # Sookie
 
