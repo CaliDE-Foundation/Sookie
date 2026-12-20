@@ -4,7 +4,7 @@ desktop_conf = configuration_data()
 desktop_conf.set('bindir', bindir)
 desktop_conf.set('libexecdir', libexecdir)
 
-if have_devkit
+if have_devkit and get_option('shared_mutter_files')
   i18n.merge_file(
     input: configure_file(
       input: 'org.gnome.Mutter.Mdk.desktop.in.in',
@@ -46,21 +46,24 @@ schema_xmls += configure_file(
   input: 'org.gnome.mutter.gschema.xml.in',
   output: 'org.gnome.mutter.gschema.xml',
   configuration: gschema_config,
-  install_dir: schemadir
+  install_dir: schemadir,
+  install: get_option('shared_mutter_files')
 )
 
 schema_xmls += configure_file(
   input: 'org.gnome.mutter.wayland.gschema.xml.in',
   output: 'org.gnome.mutter.wayland.gschema.xml',
   configuration: gschema_config,
-  install_dir: schemadir
+  install_dir: schemadir,
+  install: get_option('shared_mutter_files')
 )
 
 schema_xmls += configure_file(
   input: 'org.gnome.mutter.experimental.gschema.xml.in',
   output: 'org.gnome.mutter.experimental.gschema.xml',
   configuration: gschema_config,
-  install_dir: schemadir
+  install_dir: schemadir,
+  install: get_option('shared_mutter_files')
 )
 
 locally_compiled_schemas_dir = meson.current_build_dir()
@@ -75,9 +78,11 @@ locally_compiled_schemas_dep = declare_dependency(
   sources: locally_compiled_schemas
 )
 
-install_data(['sookie-schemas.convert'],
-  install_dir: datadir / 'GConf/gsettings',
-)
+if get_option('shared_mutter_files')
+  install_data(['sookie-schemas.convert'],
+    install_dir: datadir / 'GConf/gsettings',
+  )
+endif
 
 install_data(['61-sookie.rules'],
   install_dir: udev_dir / 'rules.d',
@@ -85,6 +90,6 @@ install_data(['61-sookie.rules'],
 
 subdir('dbus-interfaces')
 
-if have_devkit
+if have_devkit and get_option('shared_mutter_files')
   subdir('icons')
 endif

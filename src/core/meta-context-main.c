@@ -45,6 +45,7 @@ typedef struct _MetaContextMainOptions
 {
   gboolean wayland;
   gboolean no_x11;
+  gboolean xwayland_on_demand;
   char *wayland_display;
   gboolean display_server;
   gboolean headless;
@@ -134,6 +135,9 @@ meta_context_main_get_x11_display_policy (MetaContext *context)
 
   if (context_main->options.no_x11)
     return META_X11_DISPLAY_POLICY_DISABLED;
+
+  if (context_main->options.xwayland_on_demand)
+    return META_X11_DISPLAY_POLICY_ON_DEMAND;
 
   if (sd_pid_get_user_unit (0, &unit) < 0)
     return META_X11_DISPLAY_POLICY_MANDATORY;
@@ -349,6 +353,12 @@ meta_context_main_add_option_entries (MetaContextMain *context_main)
       "no-x11", 0, 0, G_OPTION_ARG_NONE,
       &context_main->options.no_x11,
       N_("Run wayland compositor without starting Xwayland"),
+      NULL
+    },
+    {
+      "xwayland-on-demand", 0, 0, G_OPTION_ARG_NONE,
+      &context_main->options.xwayland_on_demand,
+      N_("Start Xwayland only when an X11 client connects"),
       NULL
     },
 #endif
