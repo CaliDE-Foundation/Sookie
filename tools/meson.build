@@ -1,14 +1,17 @@
-install_data(
-  'gdctl',
-  install_dir: bindir,
-)
+if get_option('shared_mutter_files')
+  install_data(
+    'gdctl',
+    install_dir: bindir,
+  )
 
-install_data(
-  'gnome-service-client',
-  install_dir: bindir,
-)
+  install_data(
+    'gnome-service-client',
+    install_dir: bindir,
+  )
 
-if have_bash_completion
+endif
+
+if have_bash_completion and get_option('shared_mutter_files')
   bash_completion = dependency('bash-completion', required: false)
   if bash_completion.found()
     bash_completion_dir = bash_completion.get_variable(

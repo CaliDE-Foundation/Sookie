@@ -112,7 +112,8 @@ libmutter_name = 'sookie-' + libmutter_api_version
 mutter_installed_tests_datadir = datadir / 'installed-tests' / libmutter_name
 mutter_installed_tests_libexecdir = libexecdir / 'installed-tests' / libmutter_name
 
-subproject('gvdb')
+# Prefer a distro-provided gvdb; use the pinned subproject otherwise.
+gvdb_dep = dependency('gvdb', fallback: ['gvdb', 'gvdb_dep'])
 
 m_dep = cc.find_library('m', required: true)
 graphene_dep = dependency('graphene-gobject-1.0', version: graphene_req)
@@ -135,7 +136,6 @@ colord_dep = dependency('colord', version: colord_req)
 lcms2_dep = dependency('lcms2', version: lcms2_req)
 libeis_dep = dependency('libeis-1.0', version: libei_req)
 libei_dep = dependency('libei-1.0', version: libei_req)
-gvdb_dep = dependency('gvdb')
 libdisplay_info_dep = dependency('libdisplay-info', version: libdisplay_info_req)
 libdrm_dep = dependency('libdrm', version: libdrm_req)
 
@@ -712,8 +712,8 @@ if have_tests
 endif
 
 gnome.post_install(
-  glib_compile_schemas: true,
-  gtk_update_icon_cache: have_devkit,
+  glib_compile_schemas: get_option('shared_mutter_files'),
+  gtk_update_icon_cache: have_devkit and get_option('shared_mutter_files'),
 )
 
 meson.add_dist_script('meson/check-version.py', meson.project_version(), 'NEWS')

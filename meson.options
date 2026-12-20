@@ -183,3 +183,11 @@ option('devkit',
   value: 'auto',
   description: 'Compositor and shell software development kit'
 )
+
+# Distribution packages can use Mutter's schemas and shared tools without
+# replacing files owned by the installed GNOME desktop.
+option('shared_mutter_files',
+  type: 'boolean',
+  value: true,
+  description: 'Install schemas, tools and development desktop files shared with Mutter'
+)
